@@ -24,7 +24,7 @@ public class AuthService : IAuthService
             {
                 UserName = dto.UserName,
                 PasswordHash = BCrypt.Net.BCrypt.HashPassword(dto.Password),
-                Role = "Admin"
+                Role = "User"
             };
             _db.Users.Add(user);
             await _db.SaveChangesAsync();

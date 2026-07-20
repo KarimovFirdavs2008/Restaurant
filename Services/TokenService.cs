@@ -28,7 +28,7 @@ public class TokenService
             SecurityAlgorithms.HmacSha256);
         var token = new JwtSecurityToken(
             claims: claims,
-            expires: DateTime.Now.AddSeconds(10),
+            expires: DateTime.Now.AddMinutes(10),
             signingCredentials: creeds);
         return new JwtSecurityTokenHandler().WriteToken(token);
     }

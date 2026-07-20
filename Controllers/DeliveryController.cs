@@ -14,33 +14,28 @@ public class DeliveryController : ControllerBase
     {
         _deliveryService = deliveryService;
     }
-
     [HttpGet]
     public async Task<IActionResult> GetDeliveriesAll()
     {
         return Ok(await _deliveryService.GetAllAsync());
     }
-
     [HttpGet("{id}")]
     public async Task<IActionResult> GetDeliveryById(int id)
     {
         return Ok(await _deliveryService.GetByIdAsync(id));
     }
-
     [HttpPost]
     public async Task<IActionResult> CreateDelivery(DeliveryDto dto)
     {
         var delivery = await _deliveryService.CreateAsync(dto);
         return Ok(delivery);
     }
-
     [HttpPut("{id}")]
     public async Task<IActionResult> UpdateDelivery(int id, DeliveryDto dto)
     {
         var delivery = await _deliveryService.UpdateAsync(id, dto);
         return Ok(delivery);
     }
-
     [HttpDelete("{id}")]
     public async Task<IActionResult> DeleteDelivery(int id)
     {
