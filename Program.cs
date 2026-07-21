@@ -10,7 +10,6 @@ using WebApplication2.Services.Mappings;
 using WebApplication2.Repositories;
 using WebApplication2.Middleware;
 using Serilog;
-using Serilog.Core;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -27,6 +26,7 @@ builder.Services.AddScoped<IDeliveryService, DeliveryService>();
 builder.Services.AddControllers();
 builder.Services.AddAutoMapper(typeof(EmployeeProfile));
 builder.Services.AddScoped<TokenService>();
+builder.Services.AddScoped<IAuthRepository, AuthRepository>();
 builder.Services.AddScoped<IAuthService, AuthService>();
 builder.Services.AddDbContext<AppDbContext>(options =>
     options.UseMySql(
