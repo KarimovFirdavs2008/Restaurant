@@ -1,0 +1,368 @@
+2026-07-21 14:45:58.711 +03:00 [INF] User profile is available. Using 'C:\Users\Admin\AppData\Local\ASP.NET\DataProtection-Keys' as key repository and Windows DPAPI to encrypt keys at rest.
+2026-07-21 14:45:58.891 +03:00 [INF] Now listening on: http://localhost:5025
+2026-07-21 14:45:58.895 +03:00 [INF] Application started. Press Ctrl+C to shut down.
+2026-07-21 14:45:58.897 +03:00 [INF] Hosting environment: Development
+2026-07-21 14:45:58.899 +03:00 [INF] Content root path: C:\Projects\WebApplication2\WebApplication2
+2026-07-21 14:46:00.278 +03:00 [INF] Request starting HTTP/1.1 GET http://localhost:5025/swagger/index.html - null null
+2026-07-21 14:46:00.649 +03:00 [INF] Request finished HTTP/1.1 GET http://localhost:5025/swagger/index.html - 200 null text/html;charset=utf-8 369.437ms
+2026-07-21 14:46:01.163 +03:00 [INF] Request starting HTTP/1.1 GET http://localhost:5025/swagger/v1/swagger.json - null null
+2026-07-21 14:46:01.373 +03:00 [INF] Request finished HTTP/1.1 GET http://localhost:5025/swagger/v1/swagger.json - 200 null application/json;charset=utf-8 210.5224ms
+2026-07-21 14:46:08.889 +03:00 [INF] Request starting HTTP/1.1 POST http://localhost:5025/api/Auth/login - application/json 50
+2026-07-21 14:46:09.004 +03:00 [INF] Executing endpoint 'WebApplication2.Controllers.AuthController.Login (WebApplication2)'
+2026-07-21 14:46:09.096 +03:00 [INF] Route matched with {action = "Login", controller = "Auth"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Login(WebApplication2.DTOs.UserDto) on controller WebApplication2.Controllers.AuthController (WebApplication2).
+2026-07-21 14:46:12.292 +03:00 [INF] Executed DbCommand (137ms) [Parameters=[@__username_0='?' (Size = 50)], CommandType='"Text"', CommandTimeout='30']
+SELECT `u`.`Id`, `u`.`PasswordHash`, `u`.`Role`, `u`.`UserName`
+FROM `Users` AS `u`
+WHERE `u`.`UserName` = @__username_0
+LIMIT 1
+2026-07-21 14:46:13.084 +03:00 [INF] Пользователь string успешно вошел в систему
+2026-07-21 14:46:13.558 +03:00 [INF] Executed DbCommand (45ms) [Parameters=[@p0='?' (DbType = DateTime), @p1='?' (DbType = DateTime), @p2='?' (DbType = DateTime), @p3='?' (Size = 255), @p4='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+INSERT INTO `RefreshTokens` (`Created`, `Expires`, `Revoked`, `Token`, `UserId`)
+VALUES (@p0, @p1, @p2, @p3, @p4);
+SELECT `Id`
+FROM `RefreshTokens`
+WHERE ROW_COUNT() = 1 AND `Id` = LAST_INSERT_ID();
+2026-07-21 14:46:13.671 +03:00 [INF] Executing OkObjectResult, writing value of type 'WebApplication2.DTOs.AuthResponse'.
+2026-07-21 14:46:13.706 +03:00 [INF] Executed action WebApplication2.Controllers.AuthController.Login (WebApplication2) in 4588.9749ms
+2026-07-21 14:46:13.713 +03:00 [INF] Executed endpoint 'WebApplication2.Controllers.AuthController.Login (WebApplication2)'
+2026-07-21 14:46:13.735 +03:00 [INF] Request finished HTTP/1.1 POST http://localhost:5025/api/Auth/login - 200 null application/json; charset=utf-8 4846.2447ms
+2026-07-21 14:46:14.887 +03:00 [INF] Request starting HTTP/1.1 GET http://localhost:5025/api/Delivery - null null
+2026-07-21 14:46:14.927 +03:00 [INF] Authorization failed. These requirements were not met:
+RolesAuthorizationRequirement:User.IsInRole must be true for one of the following roles: (Admin)
+2026-07-21 14:46:14.944 +03:00 [INF] AuthenticationScheme: Bearer was challenged.
+2026-07-21 14:46:14.949 +03:00 [INF] Request finished HTTP/1.1 GET http://localhost:5025/api/Delivery - 401 0 null 61.7499ms
+2026-07-21 14:46:35.005 +03:00 [INF] Request starting HTTP/1.1 GET http://localhost:5025/api/Delivery - null null
+2026-07-21 14:46:35.144 +03:00 [INF] Executing endpoint 'WebApplication2.Controllers.DeliveryController.GetDeliveriesAll (WebApplication2)'
+2026-07-21 14:46:35.160 +03:00 [INF] Route matched with {action = "GetDeliveriesAll", controller = "Delivery"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetDeliveriesAll() on controller WebApplication2.Controllers.DeliveryController (WebApplication2).
+2026-07-21 14:46:35.371 +03:00 [INF] Получение списка доставок
+2026-07-21 14:46:35.521 +03:00 [INF] Executed DbCommand (11ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT `d`.`Id`, `d`.`Address`, `d`.`EmployeeId`, `d`.`PhoneNumber`, `d`.`Transport`
+FROM `Deliveries` AS `d`
+2026-07-21 14:46:35.541 +03:00 [INF] Executing OkObjectResult, writing value of type 'System.Collections.Generic.List`1[[WebApplication2.Models.Delivery, WebApplication2, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+2026-07-21 14:46:35.587 +03:00 [INF] Executed action WebApplication2.Controllers.DeliveryController.GetDeliveriesAll (WebApplication2) in 419.4675ms
+2026-07-21 14:46:35.592 +03:00 [INF] Executed endpoint 'WebApplication2.Controllers.DeliveryController.GetDeliveriesAll (WebApplication2)'
+2026-07-21 14:46:35.595 +03:00 [INF] Request finished HTTP/1.1 GET http://localhost:5025/api/Delivery - 200 null application/json; charset=utf-8 590.0063ms
+2026-07-21 14:46:46.251 +03:00 [INF] Request starting HTTP/1.1 GET http://localhost:5025/api/Employee - null null
+2026-07-21 14:46:46.297 +03:00 [INF] Executing endpoint 'WebApplication2.Controllers.EmployeeController.GetEmployee (WebApplication2)'
+2026-07-21 14:46:46.308 +03:00 [INF] Route matched with {action = "GetEmployee", controller = "Employee"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetEmployee() on controller WebApplication2.Controllers.EmployeeController (WebApplication2).
+2026-07-21 14:46:46.343 +03:00 [INF] Получение списка сотрудников
+2026-07-21 14:46:46.393 +03:00 [INF] Executed DbCommand (5ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT `e`.`Id`, `e`.`Address`, `e`.`Age`, `e`.`BirthDate`, `e`.`Email`, `e`.`Experience`, `e`.`Gender`, `e`.`Name`, `e`.`PhoneNumber`, `e`.`Profession`, `e`.`Surname`
+FROM `Employees` AS `e`
+2026-07-21 14:46:46.445 +03:00 [INF] Executing OkObjectResult, writing value of type 'System.Collections.Generic.List`1[[WebApplication2.Models.Employee, WebApplication2, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+2026-07-21 14:46:46.463 +03:00 [INF] Executed action WebApplication2.Controllers.EmployeeController.GetEmployee (WebApplication2) in 148.7491ms
+2026-07-21 14:46:46.472 +03:00 [INF] Executed endpoint 'WebApplication2.Controllers.EmployeeController.GetEmployee (WebApplication2)'
+2026-07-21 14:46:46.476 +03:00 [INF] Request finished HTTP/1.1 GET http://localhost:5025/api/Employee - 200 null application/json; charset=utf-8 224.9144ms
+2026-07-21 14:46:56.584 +03:00 [INF] Request starting HTTP/1.1 POST http://localhost:5025/api/Delivery - application/json 96
+2026-07-21 14:46:56.601 +03:00 [INF] Executing endpoint 'WebApplication2.Controllers.DeliveryController.CreateDelivery (WebApplication2)'
+2026-07-21 14:46:56.619 +03:00 [INF] Route matched with {action = "CreateDelivery", controller = "Delivery"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] CreateDelivery(WebApplication2.DTOs.DeliveryDto) on controller WebApplication2.Controllers.DeliveryController (WebApplication2).
+2026-07-21 14:46:56.673 +03:00 [INF] Создание доставок
+2026-07-21 14:46:56.727 +03:00 [INF] Executed DbCommand (5ms) [Parameters=[@p0='?' (Size = 100), @p1='?' (DbType = Int32), @p2='?' (Size = 100), @p3='?' (Size = 100)], CommandType='"Text"', CommandTimeout='30']
+INSERT INTO `Deliveries` (`Address`, `EmployeeId`, `PhoneNumber`, `Transport`)
+VALUES (@p0, @p1, @p2, @p3);
+SELECT `Id`
+FROM `Deliveries`
+WHERE ROW_COUNT() = 1 AND `Id` = LAST_INSERT_ID();
+2026-07-21 14:46:56.745 +03:00 [INF] Executing OkObjectResult, writing value of type 'WebApplication2.Models.Delivery'.
+2026-07-21 14:46:56.751 +03:00 [INF] Executed action WebApplication2.Controllers.DeliveryController.CreateDelivery (WebApplication2) in 126.2324ms
+2026-07-21 14:46:56.757 +03:00 [INF] Executed endpoint 'WebApplication2.Controllers.DeliveryController.CreateDelivery (WebApplication2)'
+2026-07-21 14:46:56.761 +03:00 [INF] Request finished HTTP/1.1 POST http://localhost:5025/api/Delivery - 200 null application/json; charset=utf-8 177.5468ms
+2026-07-21 14:47:09.491 +03:00 [INF] Request starting HTTP/1.1 GET http://localhost:5025/api/Delivery/2 - null null
+2026-07-21 14:47:09.509 +03:00 [INF] Executing endpoint 'WebApplication2.Controllers.DeliveryController.GetDeliveryById (WebApplication2)'
+2026-07-21 14:47:09.525 +03:00 [INF] Route matched with {action = "GetDeliveryById", controller = "Delivery"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetDeliveryById(Int32) on controller WebApplication2.Controllers.DeliveryController (WebApplication2).
+2026-07-21 14:47:09.563 +03:00 [INF] Получение доставок с Id = 2
+2026-07-21 14:47:09.584 +03:00 [INF] Executed DbCommand (2ms) [Parameters=[@__id_0='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT `d`.`Id`, `d`.`Address`, `d`.`EmployeeId`, `d`.`PhoneNumber`, `d`.`Transport`
+FROM `Deliveries` AS `d`
+WHERE `d`.`Id` = @__id_0
+LIMIT 1
+2026-07-21 14:47:09.591 +03:00 [INF] Executing OkObjectResult, writing value of type 'null'.
+2026-07-21 14:47:09.596 +03:00 [INF] Executed action WebApplication2.Controllers.DeliveryController.GetDeliveryById (WebApplication2) in 65.2826ms
+2026-07-21 14:47:09.599 +03:00 [INF] Executed endpoint 'WebApplication2.Controllers.DeliveryController.GetDeliveryById (WebApplication2)'
+2026-07-21 14:47:09.603 +03:00 [INF] Request finished HTTP/1.1 GET http://localhost:5025/api/Delivery/2 - 204 null null 112.005ms
+2026-07-21 14:47:17.022 +03:00 [INF] Request starting HTTP/1.1 GET http://localhost:5025/api/Delivery/4 - null null
+2026-07-21 14:47:17.036 +03:00 [INF] Executing endpoint 'WebApplication2.Controllers.DeliveryController.GetDeliveryById (WebApplication2)'
+2026-07-21 14:47:17.042 +03:00 [INF] Route matched with {action = "GetDeliveryById", controller = "Delivery"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetDeliveryById(Int32) on controller WebApplication2.Controllers.DeliveryController (WebApplication2).
+2026-07-21 14:47:17.100 +03:00 [INF] Получение доставок с Id = 4
+2026-07-21 14:47:17.113 +03:00 [INF] Executed DbCommand (1ms) [Parameters=[@__id_0='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT `d`.`Id`, `d`.`Address`, `d`.`EmployeeId`, `d`.`PhoneNumber`, `d`.`Transport`
+FROM `Deliveries` AS `d`
+WHERE `d`.`Id` = @__id_0
+LIMIT 1
+2026-07-21 14:47:17.121 +03:00 [INF] Executing OkObjectResult, writing value of type 'WebApplication2.Models.Delivery'.
+2026-07-21 14:47:17.125 +03:00 [INF] Executed action WebApplication2.Controllers.DeliveryController.GetDeliveryById (WebApplication2) in 73.4896ms
+2026-07-21 14:47:17.129 +03:00 [INF] Executed endpoint 'WebApplication2.Controllers.DeliveryController.GetDeliveryById (WebApplication2)'
+2026-07-21 14:47:17.132 +03:00 [INF] Request finished HTTP/1.1 GET http://localhost:5025/api/Delivery/4 - 200 null application/json; charset=utf-8 110.4417ms
+2026-07-21 14:47:33.242 +03:00 [INF] Request starting HTTP/1.1 PUT http://localhost:5025/api/Delivery/4 - application/json 96
+2026-07-21 14:47:33.256 +03:00 [INF] Executing endpoint 'WebApplication2.Controllers.DeliveryController.UpdateDelivery (WebApplication2)'
+2026-07-21 14:47:33.274 +03:00 [INF] Route matched with {action = "UpdateDelivery", controller = "Delivery"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] UpdateDelivery(Int32, WebApplication2.DTOs.DeliveryDto) on controller WebApplication2.Controllers.DeliveryController (WebApplication2).
+2026-07-21 14:47:33.322 +03:00 [INF] Обновление доставка с Id = 4
+2026-07-21 14:47:33.329 +03:00 [INF] Executed DbCommand (2ms) [Parameters=[@__id_0='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT `d`.`Id`, `d`.`Address`, `d`.`EmployeeId`, `d`.`PhoneNumber`, `d`.`Transport`
+FROM `Deliveries` AS `d`
+WHERE `d`.`Id` = @__id_0
+LIMIT 1
+2026-07-21 14:47:33.390 +03:00 [ERR] Failed executing DbCommand (39ms) [Parameters=[@p1='?' (DbType = Int32), @p0='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SET AUTOCOMMIT = 1;
+UPDATE `Deliveries` SET `EmployeeId` = @p0
+WHERE `Id` = @p1;
+SELECT ROW_COUNT();
+2026-07-21 14:47:33.486 +03:00 [ERR] An exception occurred in the database while saving changes for context type 'WebApplication2.Data.AppDbContext'.
+Microsoft.EntityFrameworkCore.DbUpdateException: An error occurred while saving the entity changes. See the inner exception for details.
+ ---> MySqlConnector.MySqlException (0x80004005): Cannot add or update a child row: a foreign key constraint fails (`restaurantapidb`.`deliveries`, CONSTRAINT `FK_Deliveries_Employees_EmployeeId` FOREIGN KEY (`EmployeeId`) REFERENCES `employees` (`Id`) ON DELETE CASCADE)
+   at MySqlConnector.Core.ServerSession.ReceiveReplyAsync(IOBehavior ioBehavior, CancellationToken cancellationToken) in /_/src/MySqlConnector/Core/ServerSession.cs:line 894
+   at MySqlConnector.Core.ResultSet.ReadResultSetHeaderAsync(IOBehavior ioBehavior) in /_/src/MySqlConnector/Core/ResultSet.cs:line 37
+   at MySqlConnector.MySqlDataReader.ActivateResultSet(CancellationToken cancellationToken) in /_/src/MySqlConnector/MySqlDataReader.cs:line 130
+   at MySqlConnector.MySqlDataReader.InitAsync(CommandListPosition commandListPosition, ICommandPayloadCreator payloadCreator, IDictionary`2 cachedProcedures, IMySqlCommand command, CommandBehavior behavior, Activity activity, IOBehavior ioBehavior, CancellationToken cancellationToken) in /_/src/MySqlConnector/MySqlDataReader.cs:line 483
+   at MySqlConnector.Core.CommandExecutor.ExecuteReaderAsync(CommandListPosition commandListPosition, ICommandPayloadCreator payloadCreator, CommandBehavior behavior, Activity activity, IOBehavior ioBehavior, CancellationToken cancellationToken) in /_/src/MySqlConnector/Core/CommandExecutor.cs:line 56
+   at MySqlConnector.MySqlCommand.ExecuteReaderAsync(CommandBehavior behavior, IOBehavior ioBehavior, CancellationToken cancellationToken) in /_/src/MySqlConnector/MySqlCommand.cs:line 357
+   at MySqlConnector.MySqlCommand.ExecuteDbDataReaderAsync(CommandBehavior behavior, CancellationToken cancellationToken) in /_/src/MySqlConnector/MySqlCommand.cs:line 350
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Update.ReaderModificationCommandBatch.ExecuteAsync(IRelationalConnection connection, CancellationToken cancellationToken)
+   --- End of inner exception stack trace ---
+   at Microsoft.EntityFrameworkCore.Update.ReaderModificationCommandBatch.ExecuteAsync(IRelationalConnection connection, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChangesAsync(IList`1 entriesToSave, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChangesAsync(StateManager stateManager, Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)
+   at Pomelo.EntityFrameworkCore.MySql.Storage.Internal.MySqlExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.DbContext.SaveChangesAsync(Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)
+Microsoft.EntityFrameworkCore.DbUpdateException: An error occurred while saving the entity changes. See the inner exception for details.
+ ---> MySqlConnector.MySqlException (0x80004005): Cannot add or update a child row: a foreign key constraint fails (`restaurantapidb`.`deliveries`, CONSTRAINT `FK_Deliveries_Employees_EmployeeId` FOREIGN KEY (`EmployeeId`) REFERENCES `employees` (`Id`) ON DELETE CASCADE)
+   at MySqlConnector.Core.ServerSession.ReceiveReplyAsync(IOBehavior ioBehavior, CancellationToken cancellationToken) in /_/src/MySqlConnector/Core/ServerSession.cs:line 894
+   at MySqlConnector.Core.ResultSet.ReadResultSetHeaderAsync(IOBehavior ioBehavior) in /_/src/MySqlConnector/Core/ResultSet.cs:line 37
+   at MySqlConnector.MySqlDataReader.ActivateResultSet(CancellationToken cancellationToken) in /_/src/MySqlConnector/MySqlDataReader.cs:line 130
+   at MySqlConnector.MySqlDataReader.InitAsync(CommandListPosition commandListPosition, ICommandPayloadCreator payloadCreator, IDictionary`2 cachedProcedures, IMySqlCommand command, CommandBehavior behavior, Activity activity, IOBehavior ioBehavior, CancellationToken cancellationToken) in /_/src/MySqlConnector/MySqlDataReader.cs:line 483
+   at MySqlConnector.Core.CommandExecutor.ExecuteReaderAsync(CommandListPosition commandListPosition, ICommandPayloadCreator payloadCreator, CommandBehavior behavior, Activity activity, IOBehavior ioBehavior, CancellationToken cancellationToken) in /_/src/MySqlConnector/Core/CommandExecutor.cs:line 56
+   at MySqlConnector.MySqlCommand.ExecuteReaderAsync(CommandBehavior behavior, IOBehavior ioBehavior, CancellationToken cancellationToken) in /_/src/MySqlConnector/MySqlCommand.cs:line 357
+   at MySqlConnector.MySqlCommand.ExecuteDbDataReaderAsync(CommandBehavior behavior, CancellationToken cancellationToken) in /_/src/MySqlConnector/MySqlCommand.cs:line 350
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Update.ReaderModificationCommandBatch.ExecuteAsync(IRelationalConnection connection, CancellationToken cancellationToken)
+   --- End of inner exception stack trace ---
+   at Microsoft.EntityFrameworkCore.Update.ReaderModificationCommandBatch.ExecuteAsync(IRelationalConnection connection, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChangesAsync(IList`1 entriesToSave, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChangesAsync(StateManager stateManager, Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)
+   at Pomelo.EntityFrameworkCore.MySql.Storage.Internal.MySqlExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.DbContext.SaveChangesAsync(Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)
+2026-07-21 14:47:33.530 +03:00 [INF] Executed action WebApplication2.Controllers.DeliveryController.UpdateDelivery (WebApplication2) in 241.7533ms
+2026-07-21 14:47:33.538 +03:00 [INF] Executed endpoint 'WebApplication2.Controllers.DeliveryController.UpdateDelivery (WebApplication2)'
+2026-07-21 14:47:33.544 +03:00 [ERR] An error occurred while saving the entity changes. See the inner exception for details.
+Microsoft.EntityFrameworkCore.DbUpdateException: An error occurred while saving the entity changes. See the inner exception for details.
+ ---> MySqlConnector.MySqlException (0x80004005): Cannot add or update a child row: a foreign key constraint fails (`restaurantapidb`.`deliveries`, CONSTRAINT `FK_Deliveries_Employees_EmployeeId` FOREIGN KEY (`EmployeeId`) REFERENCES `employees` (`Id`) ON DELETE CASCADE)
+   at MySqlConnector.Core.ServerSession.ReceiveReplyAsync(IOBehavior ioBehavior, CancellationToken cancellationToken) in /_/src/MySqlConnector/Core/ServerSession.cs:line 894
+   at MySqlConnector.Core.ResultSet.ReadResultSetHeaderAsync(IOBehavior ioBehavior) in /_/src/MySqlConnector/Core/ResultSet.cs:line 37
+   at MySqlConnector.MySqlDataReader.ActivateResultSet(CancellationToken cancellationToken) in /_/src/MySqlConnector/MySqlDataReader.cs:line 130
+   at MySqlConnector.MySqlDataReader.InitAsync(CommandListPosition commandListPosition, ICommandPayloadCreator payloadCreator, IDictionary`2 cachedProcedures, IMySqlCommand command, CommandBehavior behavior, Activity activity, IOBehavior ioBehavior, CancellationToken cancellationToken) in /_/src/MySqlConnector/MySqlDataReader.cs:line 483
+   at MySqlConnector.Core.CommandExecutor.ExecuteReaderAsync(CommandListPosition commandListPosition, ICommandPayloadCreator payloadCreator, CommandBehavior behavior, Activity activity, IOBehavior ioBehavior, CancellationToken cancellationToken) in /_/src/MySqlConnector/Core/CommandExecutor.cs:line 56
+   at MySqlConnector.MySqlCommand.ExecuteReaderAsync(CommandBehavior behavior, IOBehavior ioBehavior, CancellationToken cancellationToken) in /_/src/MySqlConnector/MySqlCommand.cs:line 357
+   at MySqlConnector.MySqlCommand.ExecuteDbDataReaderAsync(CommandBehavior behavior, CancellationToken cancellationToken) in /_/src/MySqlConnector/MySqlCommand.cs:line 350
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Update.ReaderModificationCommandBatch.ExecuteAsync(IRelationalConnection connection, CancellationToken cancellationToken)
+   --- End of inner exception stack trace ---
+   at Microsoft.EntityFrameworkCore.Update.ReaderModificationCommandBatch.ExecuteAsync(IRelationalConnection connection, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChangesAsync(IList`1 entriesToSave, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChangesAsync(StateManager stateManager, Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)
+   at Pomelo.EntityFrameworkCore.MySql.Storage.Internal.MySqlExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.DbContext.SaveChangesAsync(Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.DbContext.SaveChangesAsync(Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)
+   at WebApplication2.Repositories.DeliveryRepository.UpdateAsync(Int32 id, Delivery delivery) in C:\Projects\WebApplication2\WebApplication2\Repositories\DeliveryRepository.cs:line 35
+   at WebApplication2.Services.DeliveryService.UpdateAsync(Int32 id, DeliveryDto dto) in C:\Projects\WebApplication2\WebApplication2\Services\DeliveryService.cs:line 47
+   at WebApplication2.Controllers.DeliveryController.UpdateDelivery(Int32 id, DeliveryDto dto) in C:\Projects\WebApplication2\WebApplication2\Controllers\DeliveryController.cs:line 36
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ActionMethodExecutor.TaskOfIActionResultExecutor.Execute(ActionContext actionContext, IActionResultTypeMapper mapper, ObjectMethodExecutor executor, Object controller, Object[] arguments)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeActionMethodAsync>g__Awaited|12_0(ControllerActionInvoker invoker, ValueTask`1 actionResultValueTask)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeNextActionFilterAsync>g__Awaited|10_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Rethrow(ActionExecutedContextSealed context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Next(State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeInnerFilterAsync>g__Awaited|13_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeFilterPipelineAsync>g__Awaited|20_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Logged|17_1(ResourceInvoker invoker)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Logged|17_1(ResourceInvoker invoker)
+   at Microsoft.AspNetCore.Routing.EndpointMiddleware.<Invoke>g__AwaitRequestTask|7_0(Endpoint endpoint, Task requestTask, ILogger logger)
+   at Microsoft.AspNetCore.Authorization.AuthorizationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Authentication.AuthenticationMiddleware.Invoke(HttpContext context)
+   at Swashbuckle.AspNetCore.SwaggerUI.SwaggerUIMiddleware.Invoke(HttpContext httpContext)
+   at Swashbuckle.AspNetCore.Swagger.SwaggerMiddleware.Invoke(HttpContext httpContext, ISwaggerProvider swaggerProvider)
+   at WebApplication2.Middleware.ExceptionMiddleware.InvokeAsync(HttpContext context) in C:\Projects\WebApplication2\WebApplication2\Middleware\ExceptionMiddleware.cs:line 23
+2026-07-21 14:47:33.618 +03:00 [INF] Request finished HTTP/1.1 PUT http://localhost:5025/api/Delivery/4 - 500 null application/json 375.5441ms
+2026-07-21 14:49:27.899 +03:00 [INF] Request starting HTTP/1.1 PUT http://localhost:5025/api/Delivery/4 - application/json 96
+2026-07-21 14:49:27.930 +03:00 [INF] Executing endpoint 'WebApplication2.Controllers.DeliveryController.UpdateDelivery (WebApplication2)'
+2026-07-21 14:49:27.937 +03:00 [INF] Route matched with {action = "UpdateDelivery", controller = "Delivery"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] UpdateDelivery(Int32, WebApplication2.DTOs.DeliveryDto) on controller WebApplication2.Controllers.DeliveryController (WebApplication2).
+2026-07-21 14:49:28.013 +03:00 [INF] Обновление доставка с Id = 4
+2026-07-21 14:49:28.037 +03:00 [INF] Executed DbCommand (3ms) [Parameters=[@__id_0='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT `d`.`Id`, `d`.`Address`, `d`.`EmployeeId`, `d`.`PhoneNumber`, `d`.`Transport`
+FROM `Deliveries` AS `d`
+WHERE `d`.`Id` = @__id_0
+LIMIT 1
+2026-07-21 14:49:28.070 +03:00 [INF] Executed DbCommand (18ms) [Parameters=[@p1='?' (DbType = Int32), @p0='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SET AUTOCOMMIT = 1;
+UPDATE `Deliveries` SET `EmployeeId` = @p0
+WHERE `Id` = @p1;
+SELECT ROW_COUNT();
+2026-07-21 14:49:28.086 +03:00 [INF] Executing OkObjectResult, writing value of type 'WebApplication2.Models.Delivery'.
+2026-07-21 14:49:28.092 +03:00 [INF] Executed action WebApplication2.Controllers.DeliveryController.UpdateDelivery (WebApplication2) in 146.9514ms
+2026-07-21 14:49:28.095 +03:00 [INF] Executed endpoint 'WebApplication2.Controllers.DeliveryController.UpdateDelivery (WebApplication2)'
+2026-07-21 14:49:28.099 +03:00 [INF] Request finished HTTP/1.1 PUT http://localhost:5025/api/Delivery/4 - 200 null application/json; charset=utf-8 199.9944ms
+2026-07-21 14:49:40.253 +03:00 [INF] Request starting HTTP/1.1 DELETE http://localhost:5025/api/Delivery/4 - null null
+2026-07-21 14:49:40.273 +03:00 [INF] Executing endpoint 'WebApplication2.Controllers.DeliveryController.DeleteDelivery (WebApplication2)'
+2026-07-21 14:49:40.296 +03:00 [INF] Route matched with {action = "DeleteDelivery", controller = "Delivery"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] DeleteDelivery(Int32) on controller WebApplication2.Controllers.DeliveryController (WebApplication2).
+2026-07-21 14:49:40.338 +03:00 [INF] Удаление доставка с Id = 4
+2026-07-21 14:49:40.409 +03:00 [INF] Executed DbCommand (1ms) [Parameters=[@__p_0='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT `d`.`Id`, `d`.`Address`, `d`.`EmployeeId`, `d`.`PhoneNumber`, `d`.`Transport`
+FROM `Deliveries` AS `d`
+WHERE `d`.`Id` = @__p_0
+LIMIT 1
+2026-07-21 14:49:40.456 +03:00 [INF] Executed DbCommand (22ms) [Parameters=[@p0='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SET AUTOCOMMIT = 1;
+DELETE FROM `Deliveries`
+WHERE `Id` = @p0;
+SELECT ROW_COUNT();
+2026-07-21 14:49:40.475 +03:00 [INF] Executing OkObjectResult, writing value of type 'System.Boolean'.
+2026-07-21 14:49:40.491 +03:00 [INF] Executed action WebApplication2.Controllers.DeliveryController.DeleteDelivery (WebApplication2) in 187.6871ms
+2026-07-21 14:49:40.498 +03:00 [INF] Executed endpoint 'WebApplication2.Controllers.DeliveryController.DeleteDelivery (WebApplication2)'
+2026-07-21 14:49:40.510 +03:00 [INF] Request finished HTTP/1.1 DELETE http://localhost:5025/api/Delivery/4 - 200 null application/json; charset=utf-8 256.6612ms
+2026-07-21 14:49:47.855 +03:00 [INF] Request starting HTTP/1.1 GET http://localhost:5025/api/Employee - null null
+2026-07-21 14:49:47.864 +03:00 [INF] Executing endpoint 'WebApplication2.Controllers.EmployeeController.GetEmployee (WebApplication2)'
+2026-07-21 14:49:47.871 +03:00 [INF] Route matched with {action = "GetEmployee", controller = "Employee"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetEmployee() on controller WebApplication2.Controllers.EmployeeController (WebApplication2).
+2026-07-21 14:49:47.910 +03:00 [INF] Получение списка сотрудников
+2026-07-21 14:49:47.919 +03:00 [INF] Executed DbCommand (2ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT `e`.`Id`, `e`.`Address`, `e`.`Age`, `e`.`BirthDate`, `e`.`Email`, `e`.`Experience`, `e`.`Gender`, `e`.`Name`, `e`.`PhoneNumber`, `e`.`Profession`, `e`.`Surname`
+FROM `Employees` AS `e`
+2026-07-21 14:49:47.933 +03:00 [INF] Executing OkObjectResult, writing value of type 'System.Collections.Generic.List`1[[WebApplication2.Models.Employee, WebApplication2, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+2026-07-21 14:49:47.940 +03:00 [INF] Executed action WebApplication2.Controllers.EmployeeController.GetEmployee (WebApplication2) in 62.296ms
+2026-07-21 14:49:47.945 +03:00 [INF] Executed endpoint 'WebApplication2.Controllers.EmployeeController.GetEmployee (WebApplication2)'
+2026-07-21 14:49:47.951 +03:00 [INF] Request finished HTTP/1.1 GET http://localhost:5025/api/Employee - 200 null application/json; charset=utf-8 95.8707ms
+2026-07-21 14:49:55.692 +03:00 [INF] Request starting HTTP/1.1 POST http://localhost:5025/api/Employee - application/json 245
+2026-07-21 14:49:55.705 +03:00 [INF] Executing endpoint 'WebApplication2.Controllers.EmployeeController.CreateEmployee (WebApplication2)'
+2026-07-21 14:49:55.718 +03:00 [INF] Route matched with {action = "CreateEmployee", controller = "Employee"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] CreateEmployee(WebApplication2.DTOs.EmployeeDto) on controller WebApplication2.Controllers.EmployeeController (WebApplication2).
+2026-07-21 14:49:55.794 +03:00 [INF] Создание сотрудников
+2026-07-21 14:49:55.842 +03:00 [INF] Executed DbCommand (4ms) [Parameters=[@p0='?' (Size = 50), @p1='?' (DbType = Int32), @p2='?' (DbType = DateTime), @p3='?' (Size = 50), @p4='?' (Size = 100), @p5='?' (Size = 100), @p6='?' (Size = 10), @p7='?' (Size = 30), @p8='?' (Size = 50), @p9='?' (Size = 10)], CommandType='"Text"', CommandTimeout='30']
+INSERT INTO `Employees` (`Address`, `Age`, `BirthDate`, `Email`, `Experience`, `Gender`, `Name`, `PhoneNumber`, `Profession`, `Surname`)
+VALUES (@p0, @p1, @p2, @p3, @p4, @p5, @p6, @p7, @p8, @p9);
+SELECT `Id`
+FROM `Employees`
+WHERE ROW_COUNT() = 1 AND `Id` = LAST_INSERT_ID();
+2026-07-21 14:49:55.867 +03:00 [INF] Executing OkObjectResult, writing value of type 'WebApplication2.Models.Employee'.
+2026-07-21 14:49:55.871 +03:00 [INF] Executed action WebApplication2.Controllers.EmployeeController.CreateEmployee (WebApplication2) in 142.4116ms
+2026-07-21 14:49:55.881 +03:00 [INF] Executed endpoint 'WebApplication2.Controllers.EmployeeController.CreateEmployee (WebApplication2)'
+2026-07-21 14:49:55.885 +03:00 [INF] Request finished HTTP/1.1 POST http://localhost:5025/api/Employee - 200 null application/json; charset=utf-8 192.9805ms
+2026-07-21 14:50:29.341 +03:00 [INF] Request starting HTTP/1.1 GET http://localhost:5025/api/Employee/4 - null null
+2026-07-21 14:50:29.372 +03:00 [INF] Executing endpoint 'WebApplication2.Controllers.EmployeeController.GetEmployee (WebApplication2)'
+2026-07-21 14:50:29.387 +03:00 [INF] Route matched with {action = "GetEmployee", controller = "Employee"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetEmployee(Int32) on controller WebApplication2.Controllers.EmployeeController (WebApplication2).
+2026-07-21 14:50:29.431 +03:00 [INF] Получение сотрудника с Id = 4
+2026-07-21 14:50:29.449 +03:00 [INF] Executed DbCommand (1ms) [Parameters=[@__id_0='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT `e`.`Id`, `e`.`Address`, `e`.`Age`, `e`.`BirthDate`, `e`.`Email`, `e`.`Experience`, `e`.`Gender`, `e`.`Name`, `e`.`PhoneNumber`, `e`.`Profession`, `e`.`Surname`
+FROM `Employees` AS `e`
+WHERE `e`.`Id` = @__id_0
+LIMIT 1
+2026-07-21 14:50:29.462 +03:00 [INF] Executing OkObjectResult, writing value of type 'WebApplication2.Models.Employee'.
+2026-07-21 14:50:29.468 +03:00 [INF] Executed action WebApplication2.Controllers.EmployeeController.GetEmployee (WebApplication2) in 74.0393ms
+2026-07-21 14:50:29.473 +03:00 [INF] Executed endpoint 'WebApplication2.Controllers.EmployeeController.GetEmployee (WebApplication2)'
+2026-07-21 14:50:29.475 +03:00 [INF] Request finished HTTP/1.1 GET http://localhost:5025/api/Employee/4 - 200 null application/json; charset=utf-8 134.099ms
+2026-07-21 14:50:44.035 +03:00 [INF] Request starting HTTP/1.1 PUT http://localhost:5025/api/Employee/4 - application/json 248
+2026-07-21 14:50:44.049 +03:00 [INF] Executing endpoint 'WebApplication2.Controllers.EmployeeController.UpdateEmployee (WebApplication2)'
+2026-07-21 14:50:44.065 +03:00 [INF] Route matched with {action = "UpdateEmployee", controller = "Employee"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] UpdateEmployee(Int32, WebApplication2.DTOs.EmployeeDto) on controller WebApplication2.Controllers.EmployeeController (WebApplication2).
+2026-07-21 14:50:44.107 +03:00 [INF] Обновление сотрудника с Id = 4
+2026-07-21 14:50:44.114 +03:00 [INF] Executed DbCommand (1ms) [Parameters=[@__id_0='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT `e`.`Id`, `e`.`Address`, `e`.`Age`, `e`.`BirthDate`, `e`.`Email`, `e`.`Experience`, `e`.`Gender`, `e`.`Name`, `e`.`PhoneNumber`, `e`.`Profession`, `e`.`Surname`
+FROM `Employees` AS `e`
+WHERE `e`.`Id` = @__id_0
+LIMIT 1
+2026-07-21 14:50:44.147 +03:00 [INF] Executed DbCommand (11ms) [Parameters=[@p2='?' (DbType = Int32), @p0='?' (DbType = Int32), @p1='?' (DbType = DateTime)], CommandType='"Text"', CommandTimeout='30']
+SET AUTOCOMMIT = 1;
+UPDATE `Employees` SET `Age` = @p0, `BirthDate` = @p1
+WHERE `Id` = @p2;
+SELECT ROW_COUNT();
+2026-07-21 14:50:44.157 +03:00 [INF] Executing OkObjectResult, writing value of type 'WebApplication2.Models.Employee'.
+2026-07-21 14:50:44.163 +03:00 [INF] Executed action WebApplication2.Controllers.EmployeeController.UpdateEmployee (WebApplication2) in 90.049ms
+2026-07-21 14:50:44.168 +03:00 [INF] Executed endpoint 'WebApplication2.Controllers.EmployeeController.UpdateEmployee (WebApplication2)'
+2026-07-21 14:50:44.172 +03:00 [INF] Request finished HTTP/1.1 PUT http://localhost:5025/api/Employee/4 - 200 null application/json; charset=utf-8 136.8604ms
+2026-07-21 14:51:05.830 +03:00 [INF] Request starting HTTP/1.1 PUT http://localhost:5025/api/Employee/4 - application/json 288
+2026-07-21 14:51:05.855 +03:00 [INF] Executing endpoint 'WebApplication2.Controllers.EmployeeController.UpdateEmployee (WebApplication2)'
+2026-07-21 14:51:05.863 +03:00 [INF] Route matched with {action = "UpdateEmployee", controller = "Employee"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] UpdateEmployee(Int32, WebApplication2.DTOs.EmployeeDto) on controller WebApplication2.Controllers.EmployeeController (WebApplication2).
+2026-07-21 14:51:05.925 +03:00 [INF] Executing BadRequestObjectResult, writing value of type 'Microsoft.AspNetCore.Mvc.ValidationProblemDetails'.
+2026-07-21 14:51:05.990 +03:00 [INF] Executed action WebApplication2.Controllers.EmployeeController.UpdateEmployee (WebApplication2) in 117.1276ms
+2026-07-21 14:51:05.994 +03:00 [INF] Executed endpoint 'WebApplication2.Controllers.EmployeeController.UpdateEmployee (WebApplication2)'
+2026-07-21 14:51:05.999 +03:00 [INF] Request finished HTTP/1.1 PUT http://localhost:5025/api/Employee/4 - 400 null application/problem+json; charset=utf-8 169.1263ms
+2026-07-21 14:52:56.083 +03:00 [INF] Request starting HTTP/1.1 PUT http://localhost:5025/api/Employee/4 - application/json 250
+2026-07-21 14:52:56.120 +03:00 [INF] Executing endpoint 'WebApplication2.Controllers.EmployeeController.UpdateEmployee (WebApplication2)'
+2026-07-21 14:52:56.126 +03:00 [INF] Route matched with {action = "UpdateEmployee", controller = "Employee"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] UpdateEmployee(Int32, WebApplication2.DTOs.EmployeeDto) on controller WebApplication2.Controllers.EmployeeController (WebApplication2).
+2026-07-21 14:52:56.190 +03:00 [INF] Обновление сотрудника с Id = 4
+2026-07-21 14:52:56.209 +03:00 [INF] Executed DbCommand (3ms) [Parameters=[@__id_0='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT `e`.`Id`, `e`.`Address`, `e`.`Age`, `e`.`BirthDate`, `e`.`Email`, `e`.`Experience`, `e`.`Gender`, `e`.`Name`, `e`.`PhoneNumber`, `e`.`Profession`, `e`.`Surname`
+FROM `Employees` AS `e`
+WHERE `e`.`Id` = @__id_0
+LIMIT 1
+2026-07-21 14:52:56.260 +03:00 [INF] Executed DbCommand (29ms) [Parameters=[@p1='?' (DbType = Int32), @p0='?' (Size = 10)], CommandType='"Text"', CommandTimeout='30']
+SET AUTOCOMMIT = 1;
+UPDATE `Employees` SET `Name` = @p0
+WHERE `Id` = @p1;
+SELECT ROW_COUNT();
+2026-07-21 14:52:56.269 +03:00 [INF] Executing OkObjectResult, writing value of type 'WebApplication2.Models.Employee'.
+2026-07-21 14:52:56.276 +03:00 [INF] Executed action WebApplication2.Controllers.EmployeeController.UpdateEmployee (WebApplication2) in 139.533ms
+2026-07-21 14:52:56.281 +03:00 [INF] Executed endpoint 'WebApplication2.Controllers.EmployeeController.UpdateEmployee (WebApplication2)'
+2026-07-21 14:52:56.284 +03:00 [INF] Request finished HTTP/1.1 PUT http://localhost:5025/api/Employee/4 - 200 null application/json; charset=utf-8 201.3545ms
+2026-07-21 14:53:11.469 +03:00 [INF] Request starting HTTP/1.1 DELETE http://localhost:5025/api/Employee/3 - null null
+2026-07-21 14:53:11.489 +03:00 [INF] Executing endpoint 'WebApplication2.Controllers.EmployeeController.DeleteEmployee (WebApplication2)'
+2026-07-21 14:53:11.507 +03:00 [INF] Route matched with {action = "DeleteEmployee", controller = "Employee"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] DeleteEmployee(Int32) on controller WebApplication2.Controllers.EmployeeController (WebApplication2).
+2026-07-21 14:53:11.550 +03:00 [INF] Удаление сотрудника с Id = 3
+2026-07-21 14:53:11.581 +03:00 [INF] Executed DbCommand (2ms) [Parameters=[@__p_0='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT `e`.`Id`, `e`.`Address`, `e`.`Age`, `e`.`BirthDate`, `e`.`Email`, `e`.`Experience`, `e`.`Gender`, `e`.`Name`, `e`.`PhoneNumber`, `e`.`Profession`, `e`.`Surname`
+FROM `Employees` AS `e`
+WHERE `e`.`Id` = @__p_0
+LIMIT 1
+2026-07-21 14:53:11.632 +03:00 [INF] Executed DbCommand (36ms) [Parameters=[@p0='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SET AUTOCOMMIT = 1;
+DELETE FROM `Employees`
+WHERE `Id` = @p0;
+SELECT ROW_COUNT();
+2026-07-21 14:53:11.641 +03:00 [INF] Executing OkObjectResult, writing value of type 'System.Boolean'.
+2026-07-21 14:53:11.646 +03:00 [INF] Executed action WebApplication2.Controllers.EmployeeController.DeleteEmployee (WebApplication2) in 132.1985ms
+2026-07-21 14:53:11.649 +03:00 [INF] Executed endpoint 'WebApplication2.Controllers.EmployeeController.DeleteEmployee (WebApplication2)'
+2026-07-21 14:53:11.653 +03:00 [INF] Request finished HTTP/1.1 DELETE http://localhost:5025/api/Employee/3 - 200 null application/json; charset=utf-8 184.0763ms
+2026-07-21 14:53:23.064 +03:00 [INF] Request starting HTTP/1.1 DELETE http://localhost:5025/api/Employee/2 - null null
+2026-07-21 14:53:23.091 +03:00 [INF] Executing endpoint 'WebApplication2.Controllers.EmployeeController.DeleteEmployee (WebApplication2)'
+2026-07-21 14:53:23.099 +03:00 [INF] Route matched with {action = "DeleteEmployee", controller = "Employee"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] DeleteEmployee(Int32) on controller WebApplication2.Controllers.EmployeeController (WebApplication2).
+2026-07-21 14:53:23.140 +03:00 [INF] Удаление сотрудника с Id = 2
+2026-07-21 14:53:23.150 +03:00 [INF] Executed DbCommand (1ms) [Parameters=[@__p_0='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT `e`.`Id`, `e`.`Address`, `e`.`Age`, `e`.`BirthDate`, `e`.`Email`, `e`.`Experience`, `e`.`Gender`, `e`.`Name`, `e`.`PhoneNumber`, `e`.`Profession`, `e`.`Surname`
+FROM `Employees` AS `e`
+WHERE `e`.`Id` = @__p_0
+LIMIT 1
+2026-07-21 14:53:23.169 +03:00 [INF] Executed DbCommand (10ms) [Parameters=[@p0='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SET AUTOCOMMIT = 1;
+DELETE FROM `Employees`
+WHERE `Id` = @p0;
+SELECT ROW_COUNT();
+2026-07-21 14:53:23.177 +03:00 [INF] Executing OkObjectResult, writing value of type 'System.Boolean'.
+2026-07-21 14:53:23.181 +03:00 [INF] Executed action WebApplication2.Controllers.EmployeeController.DeleteEmployee (WebApplication2) in 69.8173ms
+2026-07-21 14:53:23.186 +03:00 [INF] Executed endpoint 'WebApplication2.Controllers.EmployeeController.DeleteEmployee (WebApplication2)'
+2026-07-21 14:53:23.190 +03:00 [INF] Request finished HTTP/1.1 DELETE http://localhost:5025/api/Employee/2 - 200 null application/json; charset=utf-8 125.8188ms
+2026-07-21 14:53:31.398 +03:00 [INF] Request starting HTTP/1.1 DELETE http://localhost:5025/api/Employee/4 - null null
+2026-07-21 14:53:31.416 +03:00 [INF] Executing endpoint 'WebApplication2.Controllers.EmployeeController.DeleteEmployee (WebApplication2)'
+2026-07-21 14:53:31.421 +03:00 [INF] Route matched with {action = "DeleteEmployee", controller = "Employee"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] DeleteEmployee(Int32) on controller WebApplication2.Controllers.EmployeeController (WebApplication2).
+2026-07-21 14:53:31.454 +03:00 [INF] Удаление сотрудника с Id = 4
+2026-07-21 14:53:31.460 +03:00 [INF] Executed DbCommand (1ms) [Parameters=[@__p_0='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT `e`.`Id`, `e`.`Address`, `e`.`Age`, `e`.`BirthDate`, `e`.`Email`, `e`.`Experience`, `e`.`Gender`, `e`.`Name`, `e`.`PhoneNumber`, `e`.`Profession`, `e`.`Surname`
+FROM `Employees` AS `e`
+WHERE `e`.`Id` = @__p_0
+LIMIT 1
+2026-07-21 14:53:31.477 +03:00 [INF] Executed DbCommand (9ms) [Parameters=[@p0='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SET AUTOCOMMIT = 1;
+DELETE FROM `Employees`
+WHERE `Id` = @p0;
+SELECT ROW_COUNT();
+2026-07-21 14:53:31.484 +03:00 [INF] Executing OkObjectResult, writing value of type 'System.Boolean'.
+2026-07-21 14:53:31.487 +03:00 [INF] Executed action WebApplication2.Controllers.EmployeeController.DeleteEmployee (WebApplication2) in 58.0078ms
+2026-07-21 14:53:31.490 +03:00 [INF] Executed endpoint 'WebApplication2.Controllers.EmployeeController.DeleteEmployee (WebApplication2)'
+2026-07-21 14:53:31.495 +03:00 [INF] Request finished HTTP/1.1 DELETE http://localhost:5025/api/Employee/4 - 200 null application/json; charset=utf-8 96.2076ms
+2026-07-21 14:55:15.253 +03:00 [INF] Application is shutting down...
