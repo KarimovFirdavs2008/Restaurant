@@ -6,4 +6,5 @@ public class DeliveryDto
     public string Address { get; set; } = "";
     public string Transport { get; set; } = "";
     public int EmployeeId { get; set; }
+    public int MenuId { get; set; }
 }

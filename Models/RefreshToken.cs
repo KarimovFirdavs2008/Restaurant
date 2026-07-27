@@ -1,12 +1,8 @@
-﻿using System.ComponentModel.DataAnnotations;
-
-namespace WebApplication2.Models;
+﻿namespace WebApplication2.Models;
 
 public class RefreshToken
 {
     public int Id { get; set; }
-    [Required]
-    [MaxLength(255)]
     public string Token { get; set; } = "";
     public DateTime Created { get; set; }
     public DateTime Expires { get; set; }

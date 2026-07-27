@@ -9,7 +9,11 @@ using WebApplication2.Interfaces;
 using WebApplication2.Services.Mappings;
 using WebApplication2.Repositories;
 using WebApplication2.Middleware;
+using FluentValidation;
+using FluentValidation.AspNetCore;
+using WebApplication2.Validators;
 using Serilog;
+
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -30,6 +34,12 @@ builder.Services.AddAutoMapper(typeof(EmployeeProfile));
 builder.Services.AddScoped<TokenService>();
 builder.Services.AddScoped<IAuthRepository, AuthRepository>();
 builder.Services.AddScoped<IAuthService, AuthService>();
+builder.Services.AddControllers();
+builder.Services.AddFluentValidationAutoValidation();
+builder.Services.AddValidatorsFromAssemblyContaining<UserValidator>();
+builder.Services.AddValidatorsFromAssemblyContaining<EmployeeValidator>();
+builder.Services.AddValidatorsFromAssemblyContaining<DeliveryValidator>();
+builder.Services.AddValidatorsFromAssemblyContaining<MenuValidator>();
 builder.Services.AddDbContext<AppDbContext>(options =>
     options.UseMySql(
         builder.Configuration.GetConnectionString("DefaultConnection"),

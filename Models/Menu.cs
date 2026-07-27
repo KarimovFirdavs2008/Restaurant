@@ -13,4 +13,5 @@ public class Menu
         Dessert
     }
     public int Price { get; set; }
+    public ICollection<Delivery> Deliveries { get; set; } = new List<Delivery>();
 }

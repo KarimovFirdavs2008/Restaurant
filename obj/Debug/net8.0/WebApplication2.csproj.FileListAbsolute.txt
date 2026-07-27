@@ -8,6 +8,9 @@ C:\Projects\WebApplication2\WebApplication2\bin\Debug\net8.0\WebApplication2.pdb
 C:\Projects\WebApplication2\WebApplication2\bin\Debug\net8.0\AutoMapper.dll
 C:\Projects\WebApplication2\WebApplication2\bin\Debug\net8.0\AutoMapper.Extensions.Microsoft.DependencyInjection.dll
 C:\Projects\WebApplication2\WebApplication2\bin\Debug\net8.0\BCrypt-Net-Next.dll
+C:\Projects\WebApplication2\WebApplication2\bin\Debug\net8.0\FluentValidation.dll
+C:\Projects\WebApplication2\WebApplication2\bin\Debug\net8.0\FluentValidation.AspNetCore.dll
+C:\Projects\WebApplication2\WebApplication2\bin\Debug\net8.0\FluentValidation.DependencyInjectionExtensions.dll
 C:\Projects\WebApplication2\WebApplication2\bin\Debug\net8.0\Humanizer.dll
 C:\Projects\WebApplication2\WebApplication2\bin\Debug\net8.0\Microsoft.AspNetCore.Authentication.JwtBearer.dll
 C:\Projects\WebApplication2\WebApplication2\bin\Debug\net8.0\Microsoft.Bcl.AsyncInterfaces.dll
